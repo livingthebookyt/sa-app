@@ -25,7 +25,9 @@ jobs:
       - name: Unpack the app bundle
         run: |
           mkdir -p site
-          unzip -q app.zip -d site
+          Z=$(ls -1 *.zip | head -n 1)
+          echo "bundle: $Z"
+          unzip -q "$Z" -d site
           ls -la site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
